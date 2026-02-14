@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لنور 🖤</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b8b8b8;
+            --accent-red: #8b0000;
+            --accent-rose: #d4526e;
+            --accent-gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Amiri', serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 0, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 82, 110, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #1a0a0a 100%);
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.01) 2px,
+                    rgba(255, 255, 255, 0.01) 4px
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(212, 82, 110, 0.3));
+            }
+            to {
+                filter: drop-shadow(0 0 20px rgba(212, 82, 110, 0.6));
+            }
+        }
+
+        .cat-container {
+            width: 280px;
+            height: 280px;
+            margin: 30px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent-rose);
+            box-shadow: 
+                0 0 30px rgba(212, 82, 110, 0.4),
+                0 0 60px rgba(139, 0, 0, 0.2),
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+
+        .cat-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.9) contrast(1.1);
+        }
+
+        .question {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.5rem, 6vw, 2.2rem);
+            margin: 40px 0 50px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-shadow: 0 2px 10px rgba(212, 82, 110, 0.3);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            min-height: 80px;
+        }
+
+        button {
+            font-family: 'Amiri', serif;
+            padding: 18px 50px;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            border: 2px solid var(--accent-rose);
+            background: linear-gradient(135deg, var(--bg-card), #2a1a1a);
+            color: var(--text-primary);
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--accent-rose), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-rose));
+            border-color: var(--accent-gold);
+            box-shadow: 
+                0 4px 15px rgba(139, 0, 0, 0.4),
+                0 0 20px rgba(212, 82, 110, 0.3);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 
+                0 8px 25px rgba(139, 0, 0, 0.6),
+                0 0 40px rgba(212, 82, 110, 0.5);
+        }
+
+        #noBtn {
+            transition: all 0.3s ease, transform 0.1s ease;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.02);
+            border-color: var(--accent-gold);
+        }
+
+        .quotes-section {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            min-height: 100vh;
+        }
+
+        .quotes-section.active {
+            display: block;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8), rgba(42, 26, 26, 0.8));
+            border: 1px solid rgba(212, 82, 110, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            box-shadow: 
+                0 10px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(212, 82, 110, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '❝';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 120px;
+            color: rgba(212, 82, 110, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .quote-card.show {
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quote-text {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            line-height: 2;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-weight: 400;
+            text-align: justify;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-source {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--accent-rose);
+            font-style: italic;
+            text-align: left;
+            padding-top: 15px;
+            border-top: 1px solid rgba(212, 82, 110, 0.2);
+        }
+
+        .final-message {
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin: 60px 0;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.2), rgba(212, 82, 110, 0.2));
+            border-radius: 20px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
+            }
+        }
+
+        .heart-decoration {
+            display: inline-block;
+            color: var(--accent-rose);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .cat-container {
+                width: 220px;
+                height: 220px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+
+            button {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+
+            .quote-card {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+            .cat-container {
+                width: 180px;
+                height: 180px;
+            }
+
+            .question {
+                font-size: 1.5rem;
+                margin: 30px 0 40px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        .loading-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-heart {
+            position: absolute;
+            color: var(--accent-rose);
+            font-size: 20px;
+            animation: fall linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-hearts" id="heartsContainer"></div>
+    
+    <div class="container fade-in" id="mainContainer">
+        <h1>Good Morning, Nour</h1>
+        
+        <div class="cat-container">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cdefs%3E%3ClinearGradient id='catGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23FFB6C1;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23FF69B4;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='%23FFF0F5' width='400' height='400'/%3E%3Cellipse cx='200' cy='220' rx='100' ry='120' fill='url(%23catGrad)'/%3E%3Cellipse cx='170' cy='200' rx='15' ry='20' fill='%23000'/%3E%3Cellipse cx='230' cy='200' rx='15' ry='20' fill='%23000'/%3E%3Cpath d='M170 200 Q200 215 230 200' stroke='%23000' stroke-width='3' fill='none'/%3E%3Ccircle cx='200' cy='225' r='8' fill='%23FF1493'/%3E%3Cpath d='M200 225 Q195 235 190 240' stroke='%23000' stroke-width='2' fill='none'/%3E%3Cpath d='M200 225 Q205 235 210 240' stroke='%23000' stroke-width='2' fill='none'/%3E%3Cpath d='M120 140 L150 180 L130 190 Z' fill='url(%23catGrad)'/%3E%3Cpath d='M280 140 L250 180 L270 190 Z' fill='url(%23catGrad)'/%3E%3Cellipse cx='150' cy='210' rx='5' ry='8' fill='%23FFB6C1'/%3E%3Cellipse cx='250' cy='210' rx='5' ry='8' fill='%23FFB6C1'/%3E%3Cpath d='M120 200 L100 205 L120 210' stroke='%23000' stroke-width='2' fill='none'/%3E%3Cpath d='M120 220 L95 225 L120 230' stroke='%23000' stroke-width='2' fill='none'/%3E%3Cpath d='M280 200 L300 205 L280 210' stroke='%23000' stroke-width='2' fill='none'/%3E%3Cpath d='M280 220 L305 225 L280 230' stroke='%23000' stroke-width='2' fill='none'/%3E%3C/svg%3E" alt="Cute Cat">
+        </div>
+        
+        <p class="question" id="questionText">Can I kiss you? 🖤</p>
+        
+        <div class="buttons">
+            <button id="yesBtn"><span>Yes</span></button>
+            <button id="noBtn"><span>No</span></button>
+        </div>
+    </div>
+
+    <div class="quotes-section" id="quotesSection">
+        <div class="quote-card">
+            <p class="quote-text">سأحاربُ من أجلكِ، ولأجلكِ سأُحرقُ العالمَ إذا لزمَ الأمر.. أنتِ خطيئتي المفضلة وخلاصي الوحيد.</p>
+            <p class="quote-source">— من أعماق القلب</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">عينَاكِ قيدٌ، وأنا السجينُ الذي لا يطلبُ الحريةَ أبداً.</p>
+            <p class="quote-source">— همسات الروح</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">لم أكن أؤمن بالحب، حتى أتيتِ أنتِ وكسرتِ كل جدراني.. سأطاردكِ في كل حياة.</p>
+            <p class="quote-source">— قدر محتوم</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">أنتِ لستِ لي فقط، أنتِ ملكية خاصة لقلبي المظلم.. جزءٌ مني لا يمكنني التخلي عنه.</p>
+            <p class="quote-source">— عشق ممنوع</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">أنتِ الفوضى التي اخترتها بإرادتي.. الجنون الذي أدمنته.. ومعكِ أصبحتُ أخطر نسخة من نفسي.</p>
+            <p class="quote-source">من رواية "Twisted Love" — آنا هوانغ</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">سأحميكِ من كل شيء، حتى من نفسي إذا اضطررت.. لكنني لن أتركك تذهبين أبداً.</p>
+            <p class="quote-source">من رواية "Haunting Adeline" — كارليتون</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">أنتِ الوحيدة التي جعلتني أؤمن أن الجحيم يستحق العيش فيه، طالما أنتِ بجانبي.</p>
+            <p class="quote-source">من رواية "Den of Vipers" — كي آيه نايت</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">لستُ رجلاً صالحاً، ولن أكون.. لكنني سأكون كل ما تحتاجينه، حتى لو كان ذلك يعني أن أصبح شيطانك الخاص.</p>
+            <p class="quote-source">من رواية "Corrupt" — بينيلوبي دوغلاس</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">معكِ، أنا أسوأ نسخة من نفسي.. وأفضلها في نفس الوقت. أنتِ الدواء والداء.</p>
+            <p class="quote-source">من رواية "Vicious" — ل. ج. شين</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">كل نبضة في قلبي تحمل اسمكِ، كل نفس أتنفسه هو من أجلكِ.. أنتِ لستِ حبي، أنتِ حياتي كلها.</p>
+            <p class="quote-source">من رواية "The Sweetest Oblivion" — دانييل لوري</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">سأكون الكابوس الذي يحميكِ، الظلام الذي يحتضنكِ.. والوحش الذي لا يخافه سوى من يحاول أن يؤذيكِ.</p>
+            <p class="quote-source">من رواية "Credence" — بينيلوبي دوغلاس</p>
+        </div>
+
+        <div class="quote-card">
+            <p class="quote-text">في عالم مليء بالأكاذيب، أنتِ الحقيقة الوحيدة التي أؤمن بها.. وسأدمر أي شيء يحاول أن يفصلني عنكِ.</p>
+            <p class="quote-source">من رواية "Sinners of Saint" — ل. ج. شين</p>
+        </div>
+
+        <div class="final-message">
+            <span class="heart-decoration">🖤</span>
+            أنتِ كل شيء
+            <span class="heart-decoration">🖤</span>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" loop></audio>
+
+    <script>
+        // 🎵 ====== ضع رابط الأغنية المباشر هنا ======
+        // مثال من Google Drive: 'https://drive.google.com/uc?export=download&id=YOUR_FILE_ID'
+        // مثال من Dropbox: 'https://www.dropbox.com/s/xxxxx/wrong.mp3?dl=1'
+        // مثال من Catbox: 'https://files.catbox.moe/xxxxx.mp3'
+        const MUSIC_URL = 'PUT_YOUR_DIRECT_LINK_HERE';
+        
+        // أو اترك فارغاً لاستخدام الملف المحلي wrong.mp3
+        // const MUSIC_URL = '';
+        // ==========================================
+        
+        let stage = 1;
+        let growthFactor = 1;
+        let isRunningAway = false;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('questionText');
+        const mainContainer = document.getElementById('mainContainer');
+        const quotesSection = document.getElementById('quotesSection');
+        const music = document.getElementById('backgroundMusic');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // Setup audio source
+        if (MUSIC_URL && MUSIC_URL !== 'https://files.catbox.moe/6vn1ma.mp3') {
+            music.src = MUSIC_URL;
+        } else {
+            music.src = 'wrong.mp3';
+        }
+        music.load();
+
+        // Create falling hearts effect
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.textContent = '🖤';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            if (stage === 1) {
+                stage = 2;
+                growthFactor = 1;
+                isRunningAway = false;
+                
+                questionText.textContent = 'Can we stay together for a lifetime? 💍';
+                
+                yesBtn.style.transform = 'scale(1)';
+                noBtn.style.position = 'relative';
+                noBtn.style.left = '0';
+                noBtn.style.top = '0';
+                
+                // Create hearts effect
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => createFallingHeart(), i * 100);
+                }
+                
+            } else if (stage === 2) {
+                // Hide main container with fade out
+                mainContainer.style.animation = 'fadeIn 1s ease-in-out reverse';
+                
+                setTimeout(() => {
+                    mainContainer.style.display = 'none';
+                    quotesSection.classList.add('active');
+                    
+                    // Show quotes one by one
+                    const quoteCards = document.querySelectorAll('.quote-card');
+                    quoteCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.classList.add('show');
+                        }, index * 800);
+                    });
+                    
+                    // Start music at 45 seconds with better error handling
+                    setTimeout(() => {
+                        music.currentTime = 45;
+                        
+                        const playPromise = music.play();
+                        
+                        if (playPromise !== undefined) {
+                            playPromise.then(() => {
+                                console.log('🎵 Music started successfully!');
+                            }).catch(error => {
+                                console.log('⚠️ Autoplay blocked. Music will play on next interaction.');
+                                
+                                // Fallback: play on any user interaction
+                                const playOnInteraction = () => {
+                                    music.currentTime = 45;
+                                    music.play()
+                                        .then(() => {
+                                            console.log('🎵 Music started after user interaction!');
+                                            document.removeEventListener('click', playOnInteraction);
+                                            document.removeEventListener('touchstart', playOnInteraction);
+                                            document.removeEventListener('scroll', playOnInteraction);
+                                        })
+                                        .catch(e => console.log('Music error:', e));
+                                };
+                                
+                                document.addEventListener('click', playOnInteraction);
+                                document.addEventListener('touchstart', playOnInteraction);
+                                document.addEventListener('scroll', playOnInteraction);
+                            });
+                        }
+                    }, 1500);
+                    
+                    // Continue hearts effect
+                    setInterval(createFallingHeart, 500);
+                    
+                }, 1000);
+            }
+        });
+
+        // No button hover/click handler
+        function handleNoButton() {
+            if (growthFactor < 3) {
+                growthFactor += 0.3;
+                yesBtn.style.transform = `scale(${growthFactor})`;
+                yesBtn.style.transition = 'transform 0.3s ease';
+            } else if (!isRunningAway) {
+                isRunningAway = true;
+                noBtn.style.position = 'fixed';
+            }
+        }
+
+        noBtn.addEventListener('click', handleNoButton);
+        noBtn.addEventListener('mouseenter', handleNoButton);
+        noBtn.addEventListener('touchstart', handleNoButton);
+
+        // Make No button run away
+        noBtn.addEventListener('mousemove', function(e) {
+            if (isRunningAway) {
+                moveNoButton(e.clientX, e.clientY);
+            }
+        });
+
+        document.addEventListener('touchmove', function(e) {
+            if (isRunningAway && e.target === noBtn) {
+                const touch = e.touches[0];
+                moveNoButton(touch.clientX, touch.clientY);
+            }
+        });
+
+        function moveNoButton(mouseX, mouseY) {
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+            
+            const deltaX = mouseX - btnCenterX;
+            const deltaY = mouseY - btnCenterY;
+            const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            
+            if (distance < 150) {
+                const angle = Math.atan2(deltaY, deltaX);
+                const moveDistance = 200;
+                
+                let newX = btnCenterX - Math.cos(angle) * moveDistance;
+                let newY = btnCenterY - Math.sin(angle) * moveDistance;
+                
+                // Keep button within viewport with margins
+                const margin = 50;
+                const maxX = window.innerWidth - btnRect.width - margin;
+                const maxY = window.innerHeight - btnRect.height - margin;
+                
+                newX = Math.max(margin, Math.min(newX, maxX));
+                newY = Math.max(margin, Math.min(newY, maxY));
+                
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+            }
+        }
+
+        // Initial hearts animation
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => createFallingHeart(), i * 300);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
